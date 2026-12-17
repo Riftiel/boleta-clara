@@ -139,21 +139,22 @@ const guias = [
     <tr><td>$1.000.000</td><td>$160.000</td><td>$840.000</td></tr>
   </tbody>
 </table>
-<p>La retención se calcula sobre el monto bruto y se redondea al peso, igual que en los ejemplos del SII.</p>
+<p>La retención se calcula sobre el monto bruto y se redondea al peso, igual que en los ejemplos del SII. Como referencia, el SII da este ejemplo para 2026: por $100.000 cobrados se retienen $15.250 (15,25%) y recibes $84.750.</p>
 <p><a class="boton" href="../">Calcula cualquier monto, de bruto a líquido o de líquido a bruto</a></p>
 
 <h2>¿Para qué sirve lo que te retienen?</h2>
 <ul>
-  <li>Lo retenido (o el PPM que pagas tú si tu cliente no retiene) se <b>abona a tu impuesto</b> en la Operación Renta de abril del año siguiente.</li>
-  <li>En esa misma declaración se pagan las <b>cotizaciones previsionales</b> que te correspondan como trabajador independiente.</li>
-  <li>Si lo retenido supera lo que debes, el saldo se devuelve.</li>
+  <li>El aumento de la retención viene de la Ley N°21.133, que incorporó a los trabajadores independientes a la protección social: lo retenido puede destinarse a tus <b>cotizaciones previsionales obligatorias</b>, que se pagan en la Operación Renta de abril del año siguiente.</li>
+  <li>Lo retenido (o el PPM que pagas tú si tu cliente no retiene) también se <b>abona a tu impuesto anual</b> en esa misma declaración.</li>
+  <li>Según el SII, si los impuestos que te determinan en la declaración anual son <b>menores</b> que lo retenido, tienes derecho a la <b>devolución del excedente</b> (o de todo lo retenido, si no te afectan los impuestos anuales).</li>
 </ul>
 `,
     fuentes: [
       ["SII – ¿Cómo será el aumento gradual?", "https://www.sii.cl/destacados/boletas_honorarios/aumento_gradual.html"],
       ["SII – ¿Para quiénes aplica el cambio?", "https://www.sii.cl/destacados/boletas_honorarios/quienes.html"],
       ["SII – Ejemplos de retención", "https://www.sii.cl/destacados/boletas_honorarios/ejemplos_bh.html"],
-      ["SII – Noticia sobre la Resolución N°128 de 2025 (abono en la Renta y cotizaciones)", "https://www.sii.cl/noticias/2025/131025noti01smn.htm"],
+      ["SII – Retención 2026 y Ley N°21.133 (cotizaciones de independientes)", "https://www.sii.cl/noticias/2025/261225noti01smn.htm"],
+      ["SII – ¿Tengo derecho a la devolución de lo retenido en boletas de honorarios?", "https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0974.htm"],
     ],
     preguntas: [
       ["¿Cuál es la retención de boleta de honorarios en 2027?", "16% del monto bruto. En 2026 es 15,25% y en 2028 será 17%."],
