@@ -37,3 +37,7 @@ Luego abre http://localhost:5180
 3. **Que la encuentren en Google**: Search Console, sitemap y páginas de ayuda útiles (por ejemplo "¿qué pasa si mi cliente no retiene?"), siempre con fuente oficial.
 4. **Versión de pago** (cuando haya visitas): estimación de la Operación Renta (devolución o pago), recordatorios del F29 por correo y planilla Excel premium. Cobro por Mercado Pago (suscripción) o Gumroad (pago único). Cada parámetro (UTA, tramos, cotizaciones) se verifica en el SII antes.
 5. **Medir**: analítica sin cookies (por ejemplo Cloudflare Web Analytics) para ver si hay tráfico antes de construir la parte de pago.
+
+## Guías
+
+Las páginas de `guias/` se generan con `node herramientas/guias.cjs` (también rehace `sitemap.xml`). Cada guía debe apoyarse solo en fuentes oficiales del SII, que se listan al final de la página.
