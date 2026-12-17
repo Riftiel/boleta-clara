@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora boleta de honorarios 2027 (16%) | Boleta Clara</title>
+<meta name="description" content="Calcula tu boleta de honorarios 2026 (15,25%) y 2027 (16%): de bruto a líquido y de líquido a bruto. Lleva el registro de tus boletas y sabe cuánto pagar en el F29. Gratis y privado.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f6feb'/><path d='M9 17l5 5 9-11' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+  :root {
+    --fondo: #f6f8fb; --tarjeta: #ffffff; --texto: #0f172a; --suave: #5b6b82; --borde: #e2e8f0;
+    --primario: #1f6feb; --primario-suave: #e8f0fe; --ok: #0f9d58; --alerta: #b45309; --alerta-suave: #fff7e6;
+    --radio: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo: #0b1220; --tarjeta: #131c2e; --texto: #e6edf7; --suave: #95a3b8; --borde: #24324a;
+      --primario: #5b9bff; --primario-suave: #17284a; --ok: #3ccf8e; --alerta: #f0b44c; --alerta-suave: #2c2412; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.5; }
+  header { background: var(--tarjeta); border-bottom: 1px solid var(--borde); }
+  .contenedor { max-width: 880px; margin: 0 auto; padding: 0 18px; }
+  .barra { display: flex; align-items: center; gap: 10px; height: 60px; font-weight: 700; font-size: 18px; }
+  .logo { width: 30px; height: 30px; border-radius: 8px; background: var(--primario); display: grid; place-items: center; }
+  h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.2; margin: 32px 0 8px; }
+  .bajada { color: var(--suave); margin: 0 0 24px; font-size: 17px; }
+  .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); padding: 22px; margin-bottom: 20px; }
+  h2 { font-size: 20px; margin: 0 0 14px; }
+  .pestanas { display: flex; gap: 6px; background: var(--fondo); padding: 4px; border-radius: 10px; width: fit-content; margin-bottom: 16px; }
+  .pestanas button { border: 0; background: transparent; color: var(--suave); padding: 8px 14px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
+  .pestanas button[aria-selected="true"] { background: var(--tarjeta); color: var(--texto); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .fila { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+  label { display: block; font-size: 14px; font-weight: 600; color: var(--suave); margin-bottom: 6px; }
+  .campo { flex: 1 1 180px; }
+  input, select { width: 100%; font: inherit; font-size: 18px; padding: 11px 12px; border: 1px solid var(--borde); border-radius: 10px; background: var(--tarjeta); color: var(--texto); }
+  input:focus, select:focus { outline: 2px solid var(--primario); outline-offset: 1px; }
+  .resultado { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .dato { background: var(--fondo); border-radius: 10px; padding: 12px 14px; }
+  .dato small { display: block; color: var(--suave); font-size: 13px; }
+  .dato b { font-size: 22px; font-variant-numeric: tabular-nums; }
+  .dato.destacado { background: var(--primario-suave); }
+  .dato.destacado b { color: var(--primario); }
+  .nota { font-size: 14px; color: var(--suave); margin: 12px 0 0; }
+  .alerta { background: var(--alerta-suave); border-left: 4px solid var(--alerta); padding: 12px 14px; border-radius: 8px; font-size: 15px; margin-top: 14px; }
+  button.principal { background: var(--primario); color: #fff; border: 0; border-radius: 10px; padding: 12px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+  button.secundario { background: transparent; color: var(--primario); border: 1px solid var(--borde); border-radius: 10px; padding: 10px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.quitar { background: transparent; border: 0; color: var(--suave); cursor: pointer; font-size: 18px; }
+  .check { display: flex; gap: 8px; align-items: center; font-size: 15px; color: var(--texto); font-weight: 500; margin: 0; }
+  .check input { width: 18px; height: 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 9px 8px; border-bottom: 1px solid var(--borde); }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { color: var(--suave); font-weight: 600; font-size: 13px; }
+  .tabla { overflow-x: auto; margin-top: 14px; }
+  .vacio { color: var(--suave); text-align: center; padding: 18px; }
+  .acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .tasas { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+  .tasas div { background: var(--fondo); border-radius: 8px; padding: 8px 10px; font-variant-numeric: tabular-nums; }
+  .tasas .actual { outline: 2px solid var(--primario); }
+  details { border-top: 1px solid var(--borde); padding: 12px 0; }
+  summary { font-weight: 600; cursor: pointer; }
+  footer { color: var(--suave); font-size: 13px; padding: 24px 0 40px; }
+  a { color: var(--primario); }
+  @media (max-width: 560px) { .resultado { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="contenedor barra">
+    <span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg></span>
+    Boleta Clara
+  </div>
+</header>
+
+<main class="contenedor">
+  <h1>Calculadora de boleta de honorarios 2026 y 2027</h1>
+  <p class="bajada">Calcula la retención (15,25% en 2026 y 16% en 2027), lleva el registro de tus boletas y sabe cuánto pagar en el F29 si tu cliente no retiene. Gratis y privado: tus datos no salen de tu navegador.</p>
+
+  <section class="tarjeta" aria-labelledby="t-calc">
+    <h2 id="t-calc">Calculadora</h2>
+    <div class="pestanas" role="tablist">
+      <button role="tab" id="modo-bruto" aria-selected="true">Tengo el bruto</button>
+      <button role="tab" id="modo-liquido" aria-selected="false">Quiero recibir un líquido</button>
+    </div>
+    <div class="fila">
+      <div class="campo">
+        <label for="monto" id="etiqueta-monto">Monto bruto (lo que cobras)</label>
+        <input id="monto" inputmode="numeric" autocomplete="off" placeholder="Ej: 500.000">
+      </div>
+      <div class="campo" style="flex: 0 1 160px">
+        <label for="anio">Año de emisión</label>
+        <select id="anio"></select>
+      </div>
+    </div>
+    <div class="resultado" aria-live="polite">
+      <div class="dato"><small>Bruto</small><b id="r-bruto">$0</b></div>
+      <div class="dato"><small>Retención (<span id="r-tasa">16%</span>)</small><b id="r-ret">$0</b></div>
+      <div class="dato destacado"><small>Líquido que recibes</small><b id="r-liq">$0</b></div>
+    </div>
+    <p class="nota" id="r-frase"></p>
+  </section>
+
+  <section class="tarjeta" aria-labelledby="t-reg">
+    <h2 id="t-reg">Registro de mis boletas</h2>
+    <p class="nota" style="margin-top:0">Anota cada boleta que emites. Se guarda solo en este navegador.</p>
+    <form id="form-boleta" class="fila" style="margin-top:12px">
+      <div class="campo" style="flex: 0 1 170px">
+        <label for="b-fecha">Fecha</label>
+        <input id="b-fecha" type="date" required>
+      </div>
+      <div class="campo">
+        <label for="b-cliente">Cliente</label>
+        <input id="b-cliente" placeholder="Ej: Empresa XYZ o YouTube" maxlength="60">
+      </div>
+      <div class="campo" style="flex: 0 1 170px">
+        <label for="b-bruto">Monto bruto</label>
+        <input id="b-bruto" inputmode="numeric" required placeholder="500.000">
+      </div>
+      <div style="flex: 1 1 100%; display:flex; gap:14px; align-items:center; flex-wrap:wrap">
+        <label class="check"><input type="checkbox" id="b-retiene" checked> Mi cliente me retiene (es empresa o institución)</label>
+        <button class="principal" type="submit">Agregar boleta</button>
+      </div>
+    </form>
+    <div id="alerta-ppm" class="alerta" hidden></div>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Mes</th><th>Boletas</th><th>Bruto</th><th>Retenido por clientes</th><th>Pagas tú (F29)</th><th>Vence F29</th></tr></thead>
+        <tbody id="tabla-meses"><tr><td colspan="6" class="vacio">Todavía no hay boletas.</td></tr></tbody>
+        <tfoot id="tabla-total"></tfoot>
+      </table>
+    </div>
+    <details>
+      <summary>Ver boletas una por una</summary>
+      <div class="tabla">
+        <table>
+          <thead><tr><th>Fecha</th><th>Cliente</th><th>Bruto</th><th>Retención</th><th>¿Quién paga?</th><th></th></tr></thead>
+          <tbody id="tabla-boletas"></tbody>
+        </table>
+      </div>
+    </details>
+    <div class="acciones">
+      <button class="secundario" id="exportar" type="button">Descargar en Excel (CSV)</button>
+      <button class="secundario" id="borrar" type="button">Borrar todo</button>
+    </div>
+  </section>
+
+  <section class="tarjeta" aria-labelledby="t-tasas">
+    <h2 id="t-tasas">Tasa de retención por año</h2>
+    <div class="tasas" id="tasas"></div>
+    <p class="nota">Fuente: <a href="https://www.sii.cl/destacados/boletas_honorarios/aumento_gradual.html" rel="noopener" target="_blank">SII, aumento gradual de la retención</a> (Ley 21.133). Desde 2028 la tasa queda en 17%.</p>
+  </section>
+
+  <section class="tarjeta" aria-labelledby="t-faq">
+    <h2 id="t-faq">Preguntas frecuentes</h2>
+    <details><summary>¿Cómo se calcula la retención?</summary>
+      <p>Se multiplica el monto bruto por la tasa del año en que emites la boleta y se redondea al peso. En 2027 la tasa es 16%: una boleta de $1.000.000 bruto retiene $160.000 y recibes $840.000 líquido. Los ejemplos de esta calculadora coinciden con los <a href="https://www.sii.cl/destacados/boletas_honorarios/ejemplos_bh.html" target="_blank" rel="noopener">ejemplos oficiales del SII</a>.</p></details>
+    <details><summary>¿Qué pasa si mi cliente no me retiene?</summary>
+      <p>Si le emites la boleta a una persona natural, a una plataforma extranjera o a alguien que no está obligado a retener, recibes el monto completo, pero tú debes pagar ese porcentaje como PPM (pago provisional mensual) en el Formulario 29, hasta el día 20 del mes siguiente. El SII lo explica en sus <a href="https://www.sii.cl/destacados/boletas_honorarios/ejemplos_bh.html" target="_blank" rel="noopener">ejemplos</a> y en su <a href="https://www.sii.cl/destacados/renta/2026/influencers/" target="_blank" rel="noopener">guía para creadores de contenido</a>.</p></details>
+    <details><summary>¿Para qué sirve lo que me retienen?</summary>
+      <p>La retención se abona en la Operación Renta de abril del año siguiente: se usa para pagar tus cotizaciones previsionales y tu impuesto, y si sobra, el SII te lo devuelve.</p></details>
+    <details><summary>¿Mis datos se envían a algún lado?</summary>
+      <p>No. El registro se guarda en el almacenamiento local de tu navegador (localStorage). Si borras los datos del navegador o cambias de equipo, descarga antes tu CSV.</p></details>
+  </section>
+
+  <footer>
+    Boleta Clara es una herramienta informativa y no reemplaza la asesoría de un contador ni la información oficial del <a href="https://www.sii.cl" target="_blank" rel="noopener">SII</a>. Tasas verificadas en sii.cl el 17-12-2026.
+  </footer>
+</main>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
