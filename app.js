@@ -91,7 +91,7 @@
     const al = $("alerta-ppm");
     if (pendiente) {
       al.hidden = false;
-      al.innerHTML = `<b>Ojo:</b> en ${nombreMes(pendiente.mes).toLowerCase()} emitiste boletas sin retención. Debes pagar <b>${pesos(pendiente.ppmPropio)}</b> en el Formulario 29 a más tardar el <b>${fechaCorta(pendiente.venceF29)}</b>.`;
+      al.innerHTML = `<b>Ojo:</b> en ${nombreMes(pendiente.mes).toLowerCase()} emitiste boletas sin retención. Debes pagar <b>${pesos(pendiente.ppmPropio)}</b> en el Formulario 29 a más tardar el <b>${fechaCorta(pendiente.venceF29)}</b> si declaras y pagas por internet (si no, el día 12). <a href="#" data-cal="1">Agregar al calendario</a>`;
     } else al.hidden = true;
   }
 
@@ -135,6 +135,31 @@
     a.download = `boletas-honorarios-${anioActual}.csv`;
     a.click();
     URL.revokeObjectURL(a.href);
+  });
+
+  // ---------- calendario ----------
+  const dtstamp = () => new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  function descargarIcs(texto, nombre) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([texto], { type: "text/calendar;charset=utf-8" }));
+    a.download = nombre;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  function calendarioPendientes(e) {
+    if (e) e.preventDefault();
+    const cal = Calc.calendarioF29(Calc.resumen(boletas).meses, hoyLocal(), dtstamp());
+    if (!cal.cantidad) {
+      alert("No tienes pagos de PPM pendientes. Solo hay que pagar PPM en los meses en que emites boletas sin retención (marca \"Mi cliente me retiene\" solo si tu cliente retiene).\n\nSi quieres, usa el recordatorio fijo del día 20 de cada mes.");
+      return;
+    }
+    descargarIcs(cal.ics, "vencimientos-f29.ics");
+  }
+  $("calendario").addEventListener("click", calendarioPendientes);
+  $("alerta-ppm").addEventListener("click", (e) => { if (e.target.dataset.cal) calendarioPendientes(e); });
+  $("cal-mensual").addEventListener("click", (e) => {
+    e.preventDefault();
+    descargarIcs(Calc.calendarioMensual(hoyLocal(), dtstamp()), "recordatorio-mensual-f29.ics");
   });
 
   calcular();

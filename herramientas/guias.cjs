@@ -41,7 +41,8 @@ const guias = [
 <h2>Cómo se paga</h2>
 <ul>
   <li>El F29 se declara <b>solo por internet</b>: en sii.cl, <i>Servicios online → Impuestos mensuales → Declaración mensual (F29)</i>. No se puede pagar en formulario de papel.</li>
-  <li>En su resolución para creadores de contenido, el SII indica que el plazo es <b>hasta el día 20 del mes siguiente</b> al de la emisión de la boleta.</li>
+  <li>El plazo es <b>hasta el día 20 del mes siguiente</b> si declaras y pagas el F29 por internet como emisor de boletas de honorarios electrónicas; si no, es <b>hasta el día 12</b>. Si el último día cae en sábado, domingo o feriado, se corre al día hábil siguiente.</li>
+  <li>En Boleta Clara puedes <a href="../#t-reg">descargar tus vencimientos al calendario</a> para que no se te pase.</li>
   <li>Lo que pagas como PPM no se pierde: se abona a tu impuesto en la <b>Operación Renta</b> de abril del año siguiente.</li>
 </ul>
 `,
@@ -50,7 +51,8 @@ const guias = [
       ["SII – ¿Al emitir una boleta electrónica es necesario declarar PPM?", "https://www.sii.cl/preguntas_frecuentes/boleta_honorario_electr/001_120_0889.htm"],
       ["SII – Pago del PPM solo por internet (F29)", "https://www.sii.cl/preguntas_frecuentes/boleta_honorario_electr/001_120_1811.htm"],
       ["SII – Ejemplos de retención y PPM", "https://www.sii.cl/destacados/boletas_honorarios/ejemplos_bh.html"],
-      ["SII – Noticia sobre la Resolución N°128 de 2025 (plazo del día 20 y abono en la Renta)", "https://www.sii.cl/noticias/2025/131025noti01smn.htm"],
+      ["SII – Plazos para presentar el Formulario 29 (día 12 o día 20)", "https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm"],
+      ["SII – Noticia sobre la Resolución N°128 de 2025 (abono en la Renta)", "https://www.sii.cl/noticias/2025/131025noti01smn.htm"],
     ],
     preguntas: [
       ["¿Qué pasa si mi cliente no me retiene la boleta de honorarios?", "Recibes el monto completo, pero debes pagar tú ese porcentaje como PPM en el Formulario 29, por internet."],
@@ -85,7 +87,7 @@ const guias = [
 
 <h2>El PPM: lo pagas tú</h2>
 <ul>
-  <li>Declara y paga el porcentaje del año (15,25% en 2026, 16% en 2027) en el <b>Formulario 29</b>, hasta el <b>día 20 del mes siguiente</b> a la emisión de la boleta. El SII te deja una propuesta de declaración.</li>
+  <li>Declara y paga el porcentaje del año (15,25% en 2026, 16% en 2027) en el <b>Formulario 29</b>, hasta el <b>día 20 del mes siguiente</b> a la emisión de la boleta si declaras y pagas por internet (si no, hasta el día 12). Para creadores de contenido, el SII te deja una propuesta de declaración.</li>
   <li>Ese PPM se abona a tu Impuesto Global Complementario en la Operación Renta de abril del año siguiente.</li>
 </ul>
 <p><a class="boton" href="../#t-reg">Registra la boleta como "sin retención" en Boleta Clara y te avisamos cuánto y hasta cuándo pagar</a></p>
@@ -103,6 +105,7 @@ const guias = [
       ["SII – Noticia sobre la Resolución N°128 de 2025 para creadores de contenido (RUT 44.444.447-9)", "https://www.sii.cl/noticias/2025/131025noti01smn.htm"],
       ["SII – Cómo debe tributar un influencer o creador de contenido", "https://www.sii.cl/destacados/renta/2026/influencers/"],
       ["SII – Tasa de retención por año", "https://www.sii.cl/destacados/boletas_honorarios/aumento_gradual.html"],
+      ["SII – Plazos para presentar el Formulario 29", "https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm"],
     ],
     preguntas: [
       ["¿Qué RUT uso para emitir boleta de honorarios a un cliente extranjero?", "El RUT 44.444.446-0, junto con el nombre del cliente extranjero sin domicilio ni residencia en Chile. El PPM lo paga el emisor."],

@@ -53,7 +53,7 @@
      "name": "¿Qué pasa si mi cliente no me retiene?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Recibes el monto completo, pero debes pagar ese porcentaje como PPM en el Formulario 29, a más tardar el día 20 del mes siguiente a la emisión de la boleta."
+      "text": "Recibes el monto completo, pero debes pagar ese porcentaje como PPM en el Formulario 29, hasta el día 20 del mes siguiente si declaras y pagas por internet (si no, hasta el día 12)."
      }
     },
     {
@@ -188,7 +188,7 @@
     <div id="alerta-ppm" class="alerta" hidden></div>
     <div class="tabla">
       <table>
-        <thead><tr><th>Mes</th><th>Boletas</th><th>Bruto</th><th>Retenido por clientes</th><th>Pagas tú (F29)</th><th>Vence F29</th></tr></thead>
+        <thead><tr><th>Mes</th><th>Boletas</th><th>Bruto</th><th>Retenido por clientes</th><th>Pagas tú (F29)</th><th>Vence F29 (por internet)</th></tr></thead>
         <tbody id="tabla-meses"><tr><td colspan="6" class="vacio">Todavía no hay boletas.</td></tr></tbody>
         <tfoot id="tabla-total"></tfoot>
       </table>
@@ -203,9 +203,11 @@
       </div>
     </details>
     <div class="acciones">
+      <button class="secundario" id="calendario" type="button">Agregar vencimientos F29 al calendario</button>
       <button class="secundario" id="exportar" type="button">Descargar en Excel (CSV)</button>
       <button class="secundario" id="borrar" type="button">Borrar todo</button>
     </div>
+    <p class="nota" id="cal-nota">El botón de calendario descarga un archivo .ics con un aviso el día 12 y otro el día 20 de cada mes en que debes pagar PPM. Ábrelo en tu celular o en Google Calendar, Outlook o Apple Calendar. ¿Emites boletas sin retención seguido? <a href="#" id="cal-mensual">Descarga un recordatorio fijo para el día 20 de cada mes</a>. Plazos según el <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm" target="_blank" rel="noopener">SII</a>: día 20 si declaras y pagas el F29 por internet como emisor de boletas electrónicas; si no, día 12. Si cae en fin de semana o feriado, se corre al día hábil siguiente.</p>
   </section>
 
   <section class="tarjeta" aria-labelledby="t-tasas">
@@ -219,7 +221,7 @@
     <details><summary>¿Cómo se calcula la retención?</summary>
       <p>Se multiplica el monto bruto por la tasa del año en que emites la boleta y se redondea al peso. En 2027 la tasa es 16%: una boleta de $1.000.000 bruto retiene $160.000 y recibes $840.000 líquido. Los ejemplos de esta calculadora coinciden con los <a href="https://www.sii.cl/destacados/boletas_honorarios/ejemplos_bh.html" target="_blank" rel="noopener">ejemplos oficiales del SII</a>.</p></details>
     <details><summary>¿Qué pasa si mi cliente no me retiene?</summary>
-      <p>Si le emites la boleta a una persona natural, a una plataforma extranjera o a alguien que no está obligado a retener, recibes el monto completo, pero tú debes pagar ese porcentaje como PPM (pago provisional mensual) en el Formulario 29, hasta el día 20 del mes siguiente. El SII lo explica en sus <a href="https://www.sii.cl/destacados/boletas_honorarios/ejemplos_bh.html" target="_blank" rel="noopener">ejemplos</a> y en su <a href="https://www.sii.cl/destacados/renta/2026/influencers/" target="_blank" rel="noopener">guía para creadores de contenido</a>.</p></details>
+      <p>Si le emites la boleta a una persona natural, a una plataforma extranjera o a alguien que no está obligado a retener, recibes el monto completo, pero tú debes pagar ese porcentaje como PPM (pago provisional mensual) en el Formulario 29: hasta el día 20 del mes siguiente si declaras y pagas por internet, o hasta el día 12 si no (<a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm" target="_blank" rel="noopener">plazos del SII</a>). El SII lo explica en sus <a href="https://www.sii.cl/destacados/boletas_honorarios/ejemplos_bh.html" target="_blank" rel="noopener">ejemplos</a> y en su <a href="https://www.sii.cl/destacados/renta/2026/influencers/" target="_blank" rel="noopener">guía para creadores de contenido</a>.</p></details>
     <details><summary>¿Para qué sirve lo que me retienen?</summary>
       <p>La retención se abona en la Operación Renta de abril del año siguiente: se usa para pagar tus cotizaciones previsionales y tu impuesto, y si los impuestos que te determinan son menores que lo retenido, el SII te devuelve el excedente (<a href="https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_0974.htm" target="_blank" rel="noopener">fuente SII</a>).</p></details>
     <details><summary>¿Mis datos se envían a algún lado?</summary>
