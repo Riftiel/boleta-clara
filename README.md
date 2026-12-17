@@ -24,9 +24,16 @@ Luego abre http://localhost:5180
 - `app.js`: interfaz y registro
 - `test.cjs`: pruebas con los ejemplos oficiales
 
+## En línea
+- Sitio: https://riftiel.github.io/boleta-clara/ (GitHub Pages, se actualiza con cada push a main)
+- SEO: URL canónica, Open Graph (og.png), datos estructurados WebApplication + FAQPage, sitemap.xml
+- Bing/Yandex: aviso por IndexNow (la clave es el .txt de 32 caracteres en la raíz del repo). Para volver a avisar después de un cambio, envía un POST a https://api.indexnow.org/indexnow con host, key, keyLocation y urlList.
+- Nota: robots.txt dentro de /boleta-clara/ no lo leen los buscadores (solo cuenta el de la raíz del dominio); con dominio propio sí servirá.
+- Google Search Console: se verifica con la etiqueta meta en el lugar de `<!-- VERIFICACION_GOOGLE -->` en index.html.
+
 ## Próximos pasos
-1. **Publicar gratis**: Cloudflare Pages o GitHub Pages. El usuario crea la cuenta; yo preparo el despliegue.
-2. **Dominio**: `boletaclara.cl` estaba libre el 2026-12-17 en NIC Chile (cuesta alrededor de un año de pago; ver tarifas en nic.cl).
+1. ~~Publicar gratis~~ ✅ Hecho en GitHub Pages.
+2. **Dominio** (pagado, para más adelante): `boletaclara.cl` estaba libre el 2026-12-17 en NIC Chile (cuesta alrededor de un año de pago; ver tarifas en nic.cl).
 3. **Que la encuentren en Google**: Search Console, sitemap y páginas de ayuda útiles (por ejemplo "¿qué pasa si mi cliente no retiene?"), siempre con fuente oficial.
 4. **Versión de pago** (cuando haya visitas): estimación de la Operación Renta (devolución o pago), recordatorios del F29 por correo y planilla Excel premium. Cobro por Mercado Pago (suscripción) o Gumroad (pago único). Cada parámetro (UTA, tramos, cotizaciones) se verifica en el SII antes.
 5. **Medir**: analítica sin cookies (por ejemplo Cloudflare Web Analytics) para ver si hay tráfico antes de construir la parte de pago.
