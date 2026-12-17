@@ -21,7 +21,7 @@ h2 { font-size: 22px; margin: 32px 0 10px; }
 .resumen { background: var(--primario-suave); border-radius: 12px; padding: 14px 16px; }
 li { margin: 6px 0; }
 .boton { display: inline-block; background: var(--primario); color: #fff; text-decoration: none; font-weight: 700; padding: 12px 16px; border-radius: 10px; margin: 6px 0; }
-.tabla-guia { border-collapse: collapse; width: 100%; max-width: 460px; font-variant-numeric: tabular-nums; }
+.tabla-guia { border-collapse: collapse; width: 100%; max-width: 640px; font-variant-numeric: tabular-nums; }
 .tabla-guia th, .tabla-guia td { border-bottom: 1px solid var(--borde); padding: 8px 10px; text-align: left; }
 .tabla-guia th { color: var(--suave); font-size: 14px; }
 .tabla-guia .marcada td { background: var(--primario-suave); font-weight: 700; }

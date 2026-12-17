@@ -166,6 +166,8 @@ const guias = [
   },
 ];
 
+guias.unshift(require("./guia-cotizaciones.cjs"));
+
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 function pagina(g) {
